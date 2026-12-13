@@ -1,32 +1,15 @@
 <?php
+
+require 'baza.php';
+
+$uslugi = $pdo->query(
+    'SELECT nazwa, opis, cena FROM uslugi ORDER BY cena'
+)->fetchAll();
+
 $firma = 'Szprycha';
 $rok = date('Y');
 
-$cennik = [
-    [
-        'nazwa' => 'Przegląd roweru',
-        'opis' => 'Kontrola hamulców i przerzutek.',
-        'cena' => 120
-    ],
 
-    [
-        'nazwa' => 'Serwis kompleksowy',
-        'opis' => 'Pełna kontrola i regulacja',
-        'cena' => 250
-    ],
-
-    [
-        'nazwa' => 'Naprawa kół',
-        'opis' => 'Centrowanie i kontrola obręczy',
-        'cena' => 80
-    ],
-
-    [
-        'nazwa' => ' Wymiana dętki',
-        'opis' => 'Wymiana uszkodzonej dętki',
-        'cena' => 40
-    ]
-];
 
 ?>
 
@@ -133,15 +116,15 @@ $cennik = [
 
         <tbody>
 
-           <?php foreach ($cennik as $usluga): ?>
+           <?php foreach ($uslugi as $usluga): ?>
 
-            <tr> 
-                <td><?= htmlspecialchars($usluga['nazwa'])?> </td>
-                <td> <?= htmlspecialchars($usluga['opis']) ?> </td>
-                <td><?= htmlspecialchars($usluga['cena']) ?> zł </td>
-           </tr>
+<tr>
+    <td><?= htmlspecialchars($usluga['nazwa']) ?></td>
+    <td><?= htmlspecialchars($usluga['opis']) ?></td>
+    <td><?= htmlspecialchars($usluga['cena']) ?> zł</td>
+</tr>
 
-           <?php endforeach; ?>
+<?php endforeach; ?>
             </tbody>
 
         </table>
