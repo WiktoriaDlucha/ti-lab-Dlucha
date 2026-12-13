@@ -1,10 +1,6 @@
 <?php
 
-require 'baza.php';
 
-$uslugi = $pdo->query(
-    'SELECT nazwa, opis, cena FROM uslugi ORDER BY cena'
-)->fetchAll();
 
 $firma = 'Szprycha';
 $rok = date('Y');
@@ -100,36 +96,24 @@ $rok = date('Y');
 
     <section id="cennik">
 
-        <h2>Cennik</h2>
+    <h2>Cennik</h2>
 
-        <p>Sprawdź ceny naszych usług.</p>
+    <p>Sprawdź ceny naszych usług.</p>
+    <p id="status" role="status">Ładowanie cennika...</p>
 
-        <table class="price-table">
+    <table class="price-table">
+        <thead>
+            <tr>
+                <th scope="col">Usługa</th>
+                <th scope="col">Opis</th>
+                <th scope="col" class="num">Cena</th>
+            </tr>
+        </thead>
 
-            <thead>
-                <tr>
-                    <th scope="col">Usługa</th>
-                    <th scope="col">Opis</th>
-                    <th scope="col" class="num">Cena</th>
-                </tr>
-            </thead>
+        <tbody id="tabela-cennika"></tbody>
+    </table>
 
-        <tbody>
-
-           <?php foreach ($uslugi as $usluga): ?>
-
-<tr>
-    <td><?= htmlspecialchars($usluga['nazwa']) ?></td>
-    <td><?= htmlspecialchars($usluga['opis']) ?></td>
-    <td><?= htmlspecialchars($usluga['cena']) ?> zł</td>
-</tr>
-
-<?php endforeach; ?>
-            </tbody>
-
-        </table>
-
-     </section>
+</section>
 
 </main>
 
